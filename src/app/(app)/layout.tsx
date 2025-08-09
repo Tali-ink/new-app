@@ -10,7 +10,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <div className="flex h-16 shrink-0 items-center justify-between px-4">
             <div className="flex items-center gap-2">
               <Shield className="h-8 w-8 text-primary-foreground" />
-              <div className="text-xl font-semibold text-sidebar-foreground">LawFlow</div>
+              <div className="text-xl font-semibold text-sidebar-foreground">LawFlex</div>
             </div>
           </div>
           <div className="flex-1 overflow-y-auto">

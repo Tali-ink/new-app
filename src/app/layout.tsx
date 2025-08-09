@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'LawFlow',
+  title: 'LawFlex',
   description: 'Police workflow management for offender registration, case management, and operational reporting.',
 };
 

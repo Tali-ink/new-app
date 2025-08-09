@@ -16,10 +16,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
+import { Checkbox } from "@/components/ui/checkbox";
 
 const offenderFormSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
-  nationalId: z.string().min(5, "National ID is required."),
+  nationalIdUnknown: z.boolean().default(false).optional(),
+  nationalId: z.string().optional(),
   dob: z.date({ required_error: "Date of birth is required."}),
   gender: z.enum(["Male", "Female", "Other"]),
   address: z.string().min(10, "Address is required."),
@@ -29,7 +31,16 @@ const offenderFormSchema = z.object({
   status: z.enum(["Detained", "Released", "Transferred", "On Bail"]),
   caseNumber: z.string().min(5, "Case number is required."),
   filingDate: z.date({ required_error: "Filing date is required."}),
+  complainantName: z.string().min(2, "Complainant name is required."),
+  complainantContact: z.string().min(5, "Complainant contact is required."),
+  nextOfKinName: z.string().min(2, "Next of kin name is required."),
+  nextOfKinRelationship: z.string().min(2, "Relationship is required."),
+  nextOfKinContact: z.string().min(5, "Next of kin contact is required."),
+}).refine((data) => data.nationalIdUnknown || (!!data.nationalId && data.nationalId.length >= 5), {
+    message: "National ID must be at least 5 characters.",
+    path: ["nationalId"],
 });
+
 
 type OffenderFormValues = z.infer<typeof offenderFormSchema>;
 
@@ -43,8 +54,16 @@ export default function NewOffenderPage() {
       station: "",
       crimeDescription: "",
       caseNumber: "",
+      nationalIdUnknown: false,
+      complainantName: "",
+      complainantContact: "",
+      nextOfKinName: "",
+      nextOfKinRelationship: "",
+      nextOfKinContact: "",
     }
   });
+
+  const nationalIdUnknown = form.watch("nationalIdUnknown");
 
   function onSubmit(data: OffenderFormValues) {
     console.log(data);
@@ -86,13 +105,40 @@ export default function NewOffenderPage() {
                     <FormMessage />
                   </FormItem>
                 )} />
-                <FormField control={form.control} name="nationalId" render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>National ID</FormLabel>
-                    <FormControl><Input placeholder="123-456-789" {...field} /></FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )} />
+                <div className="space-y-2">
+                    <FormField control={form.control} name="nationalId" render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>National ID</FormLabel>
+                        <FormControl><Input placeholder="123-456-789" {...field} disabled={nationalIdUnknown} /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )} />
+                     <FormField
+                      control={form.control}
+                      name="nationalIdUnknown"
+                      render={({ field }) => (
+                        <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                          <FormControl>
+                            <Checkbox
+                              checked={field.value}
+                              onCheckedChange={(checked) => {
+                                field.onChange(checked)
+                                if (checked) {
+                                  form.setValue("nationalId", "");
+                                  form.clearErrors("nationalId");
+                                }
+                              }}
+                            />
+                          </FormControl>
+                          <div className="space-y-1 leading-none">
+                            <FormLabel>
+                              National ID is unknown
+                            </FormLabel>
+                          </div>
+                        </FormItem>
+                      )}
+                    />
+                </div>
                  <FormField control={form.control} name="dob" render={({ field }) => (
                   <FormItem className="flex flex-col">
                     <FormLabel>Date of Birth</FormLabel>
@@ -194,6 +240,57 @@ export default function NewOffenderPage() {
                   </FormItem>
                 )} />
               </CardContent>
+            </Card>
+            <Card>
+                <CardHeader>
+                    <CardTitle>Complainant Details</CardTitle>
+                </CardHeader>
+                <CardContent className="grid gap-6 md:grid-cols-2">
+                    <FormField control={form.control} name="complainantName" render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Complainant Full Name</FormLabel>
+                            <FormControl><Input placeholder="Jane Smith" {...field} /></FormControl>
+                            <FormMessage />
+                        </FormItem>
+                    )} />
+                    <FormField control={form.control} name="complainantContact" render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Complainant Contact</FormLabel>
+                            <FormControl><Input placeholder="Phone or Email" {...field} /></FormControl>
+                            <FormMessage />
+                        </FormItem>
+                    )} />
+                </CardContent>
+            </Card>
+            <Card>
+                <CardHeader>
+                    <CardTitle>Next of Kin</CardTitle>
+                </CardHeader>
+                <CardContent className="grid gap-6 md:grid-cols-2">
+                    <FormField control={form.control} name="nextOfKinName" render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Full Name</FormLabel>
+                            <FormControl><Input placeholder="KIN's name" {...field} /></FormControl>
+                            <FormMessage />
+                        </FormItem>
+                    )} />
+                    <FormField control={form.control} name="nextOfKinRelationship" render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Relationship</FormLabel>
+                            <FormControl><Input placeholder="e.g., Spouse, Parent" {...field} /></FormControl>
+                            <FormMessage />
+                        </FormItem>
+                    )} />
+                    <div className="md:col-span-2">
+                    <FormField control={form.control} name="nextOfKinContact" render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Contact Information</FormLabel>
+                            <FormControl><Input placeholder="Phone or Email" {...field} /></FormControl>
+                            <FormMessage />
+                        </FormItem>
+                    )} />
+                    </div>
+                </CardContent>
             </Card>
           </div>
           <div className="grid auto-rows-max items-start gap-4 lg:gap-8">
