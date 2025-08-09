@@ -1,0 +1,250 @@
+'use client';
+
+import Link from "next/link";
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useForm } from "react-hook-form"
+import { z } from "zod"
+import { ArrowLeft, CalendarIcon, Upload } from "lucide-react";
+import { format } from "date-fns";
+
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
+
+const offenderFormSchema = z.object({
+  name: z.string().min(2, "Name must be at least 2 characters."),
+  nationalId: z.string().min(5, "National ID is required."),
+  dob: z.date({ required_error: "Date of birth is required."}),
+  gender: z.enum(["Male", "Female", "Other"]),
+  address: z.string().min(10, "Address is required."),
+  station: z.string().min(3, "Station is required."),
+  crimeType: z.enum(["Civil", "Criminal"]),
+  crimeDescription: z.string().min(10, "Crime description is required."),
+  status: z.enum(["Detained", "Released", "Transferred", "On Bail"]),
+  caseNumber: z.string().min(5, "Case number is required."),
+  filingDate: z.date({ required_error: "Filing date is required."}),
+});
+
+type OffenderFormValues = z.infer<typeof offenderFormSchema>;
+
+export default function NewOffenderPage() {
+  const form = useForm<OffenderFormValues>({
+    resolver: zodResolver(offenderFormSchema),
+    defaultValues: {
+      name: "",
+      nationalId: "",
+      address: "",
+      station: "",
+      crimeDescription: "",
+      caseNumber: "",
+    }
+  });
+
+  function onSubmit(data: OffenderFormValues) {
+    console.log(data);
+    // In a real app, this would submit to the backend.
+  }
+
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+        <div className="flex items-center gap-4">
+            <Button variant="outline" size="icon" className="h-7 w-7" asChild>
+            <Link href="/offenders">
+                <ArrowLeft className="h-4 w-4" />
+                <span className="sr-only">Back</span>
+            </Link>
+            </Button>
+            <h1 className="flex-1 shrink-0 whitespace-nowrap text-xl font-semibold tracking-tight sm:grow-0">
+            Register New Offender
+            </h1>
+            <div className="hidden items-center gap-2 md:ml-auto md:flex">
+            <Button variant="outline" size="sm" type="button" onClick={() => form.reset()}>
+                Cancel
+            </Button>
+            <Button size="sm" type="submit">Save Offender</Button>
+            </div>
+        </div>
+        <div className="grid gap-4 md:grid-cols-[1fr_250px] lg:grid-cols-3 lg:gap-8">
+          <div className="grid auto-rows-max items-start gap-4 lg:col-span-2 lg:gap-8">
+            <Card>
+              <CardHeader>
+                <CardTitle>Personal Information</CardTitle>
+                <CardDescription>Enter the offender's personal details.</CardDescription>
+              </CardHeader>
+              <CardContent className="grid gap-6 md:grid-cols-2">
+                <FormField control={form.control} name="name" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Full Name</FormLabel>
+                    <FormControl><Input placeholder="John Doe" {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+                <FormField control={form.control} name="nationalId" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>National ID</FormLabel>
+                    <FormControl><Input placeholder="123-456-789" {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+                 <FormField control={form.control} name="dob" render={({ field }) => (
+                  <FormItem className="flex flex-col">
+                    <FormLabel>Date of Birth</FormLabel>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <FormControl>
+                          <Button variant={"outline"} className={cn("pl-3 text-left font-normal", !field.value && "text-muted-foreground")}>
+                            {field.value ? (format(field.value, "PPP")) : (<span>Pick a date</span>)}
+                            <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                          </Button>
+                        </FormControl>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto p-0" align="start">
+                        <Calendar mode="single" selected={field.value} onSelect={field.onChange} disabled={(date) => date > new Date() || date < new Date("1900-01-01")} initialFocus />
+                      </PopoverContent>
+                    </Popover>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+                <FormField control={form.control} name="gender" render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Gender</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl><SelectTrigger><SelectValue placeholder="Select gender" /></SelectTrigger></FormControl>
+                        <SelectContent>
+                          <SelectItem value="Male">Male</SelectItem>
+                          <SelectItem value="Female">Female</SelectItem>
+                          <SelectItem value="Other">Other</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <div className="md:col-span-2">
+                    <FormField control={form.control} name="address" render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>Residential Address</FormLabel>
+                        <FormControl><Textarea placeholder="123 Main St, Anytown..." {...field} /></FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )} />
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Case Details</CardTitle>
+                <CardDescription>Enter information about the crime and case.</CardDescription>
+              </CardHeader>
+              <CardContent className="grid gap-6 md:grid-cols-2">
+                <FormField control={form.control} name="crimeType" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Type of Crime</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl><SelectTrigger><SelectValue placeholder="Select crime type" /></SelectTrigger></FormControl>
+                        <SelectContent>
+                          <SelectItem value="Criminal">Criminal</SelectItem>
+                          <SelectItem value="Civil">Civil</SelectItem>
+                        </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+                <FormField control={form.control} name="caseNumber" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Case Number</FormLabel>
+                    <FormControl><Input placeholder="CASE-2024-..." {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+                <div className="md:col-span-2">
+                    <FormField control={form.control} name="crimeDescription" render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>Crime Description</FormLabel>
+                        <FormControl><Textarea placeholder="Describe the specific crime..." {...field} /></FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )} />
+                </div>
+                 <FormField control={form.control} name="filingDate" render={({ field }) => (
+                  <FormItem className="flex flex-col">
+                    <FormLabel>Filing Date</FormLabel>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <FormControl>
+                          <Button variant={"outline"} className={cn("pl-3 text-left font-normal", !field.value && "text-muted-foreground")}>
+                            {field.value ? (format(field.value, "PPP")) : (<span>Pick a date</span>)}
+                            <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                          </Button>
+                        </FormControl>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto p-0" align="start">
+                        <Calendar mode="single" selected={field.value} onSelect={field.onChange} disabled={(date) => date > new Date()} initialFocus />
+                      </PopoverContent>
+                    </Popover>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+              </CardContent>
+            </Card>
+          </div>
+          <div className="grid auto-rows-max items-start gap-4 lg:gap-8">
+            <Card>
+                <CardHeader>
+                    <CardTitle>Status & Station</CardTitle>
+                </CardHeader>
+                <CardContent className="grid gap-6">
+                    <FormField control={form.control} name="status" render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Current Status</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl><SelectTrigger><SelectValue placeholder="Select status" /></SelectTrigger></FormControl>
+                            <SelectContent>
+                              <SelectItem value="Detained">Detained</SelectItem>
+                              <SelectItem value="Released">Released</SelectItem>
+                              <SelectItem value="Transferred">Transferred</SelectItem>
+                              <SelectItem value="On Bail">On Bail</SelectItem>
+                            </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )} />
+                    <FormField control={form.control} name="station" render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Detention Station</FormLabel>
+                        <FormControl><Input placeholder="Central Precinct" {...field} /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )} />
+                </CardContent>
+            </Card>
+            <Card>
+                <CardHeader>
+                    <CardTitle>Media</CardTitle>
+                    <CardDescription>Upload face capture and other documents.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <div className="grid gap-2">
+                        <div className="grid h-32 w-full cursor-pointer items-center justify-center rounded-md border-2 border-dashed">
+                          <div className="text-center">
+                            <Upload className="mx-auto h-8 w-8 text-muted-foreground" />
+                            <p className="text-sm text-muted-foreground">Drop face image here or click to upload</p>
+                          </div>
+                        </div>
+                    </div>
+                </CardContent>
+            </Card>
+          </div>
+        </div>
+      </form>
+    </Form>
+  )
+}
