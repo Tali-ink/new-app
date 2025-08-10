@@ -83,8 +83,13 @@ export const getDashboardData = async () => {
   ];
 
   offenders.forEach(offender => {
-      const month = new Date(offender.filingDate).getMonth();
-      if(month >= 0 && month < 6) {
+      // The filingDate is in YYYY-MM-DD format. We need to account for timezone when creating the date.
+      const date = new Date(offender.filingDate + 'T00:00:00');
+      const month = date.getMonth();
+      const currentYear = new Date().getFullYear();
+      
+      // Only count offenders registered in the current year and within the first 6 months.
+      if (date.getFullYear() === currentYear && month >= 0 && month < 6) {
           registrationsByTime[month].total++;
       }
   });
