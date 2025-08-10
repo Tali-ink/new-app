@@ -75,14 +75,13 @@ export default function NewOffenderPage() {
 
   const nationalIdUnknown = form.watch("nationalIdUnknown");
 
-  function onSubmit(data: OffenderFormValues) {
+  async function onSubmit(data: OffenderFormValues) {
     const newOffender: Omit<Offender, 'id' | 'faceImageUrl' | 'lastEditedBy' | 'lastEditedAt' | 'offenderHistory' | 'caseDetails' | 'filingDate'> & { filingDate: Date } = {
         ...data,
     };
 
-    const addedOffender = addOffender({
+    const addedOffender = await addOffender({
         ...newOffender,
-        filingDate: format(newOffender.filingDate, 'yyyy-MM-dd'),
     });
     setSubmittedOffenderId(addedOffender.id);
   }

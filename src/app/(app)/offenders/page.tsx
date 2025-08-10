@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { PlusCircle, Search } from "lucide-react"
 
-import { offenders } from "@/lib/data"
+import { getOffenders } from "@/lib/data"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -21,7 +21,8 @@ import {
   TableRow,
 } from "@/components/ui/table"
 
-export default function OffendersPage() {
+export default async function OffendersPage() {
+  const offenders = await getOffenders();
   return (
     <Card>
       <CardHeader>

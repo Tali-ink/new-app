@@ -1,5 +1,3 @@
-"use client"
-
 import { Pie, PieChart, Cell } from "recharts"
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
 import { UserCheck, UserMinus, UserPlus, Users } from "lucide-react"
@@ -16,9 +14,10 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart"
-import { stats, registrationsByTime, crimeTypeDistribution, statusDistribution } from "@/lib/data"
+import { getDashboardData } from "@/lib/data"
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  const { stats, registrationsByTime, crimeTypeDistribution, statusDistribution } = await getDashboardData();
   const chartConfig = {
     total: {
       label: "Registrations",

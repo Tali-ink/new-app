@@ -16,8 +16,8 @@ import {
 import { Separator } from "@/components/ui/separator"
 import AiRecommendation from "@/components/ai-recommendation"
 
-export default function OffenderDetailPage({ params }: { params: { id: string } }) {
-  const offender = getOffenderById(params.id)
+export default async function OffenderDetailPage({ params }: { params: { id: string } }) {
+  const offender = await getOffenderById(params.id)
 
   if (!offender) {
     notFound()
