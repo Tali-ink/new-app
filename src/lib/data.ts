@@ -102,6 +102,22 @@ export const getOffenderById = (id: string): Offender | undefined => {
   return offenders.find((o) => o.id === id);
 };
 
+export const addOffender = (data: Omit<Offender, 'id' | 'faceImageUrl' | 'lastEditedBy' | 'lastEditedAt' | 'offenderHistory' | 'caseDetails'>): Offender => {
+  const newOffender: Offender = {
+    ...data,
+    id: `off-${Math.random().toString(36).substr(2, 9)}`,
+    nationalId: data.nationalId || 'Unknown',
+    faceImageUrl: 'https://placehold.co/100x100.png',
+    lastEditedBy: 'System',
+    lastEditedAt: new Date().toISOString(),
+    offenderHistory: 'No prior history recorded.',
+    caseDetails: 'Case details pending.',
+  };
+  offenders.unshift(newOffender); // Add to the beginning of the list
+  return newOffender;
+};
+
+
 export const stats = {
   totalOffenders: 5,
   detained: 2,

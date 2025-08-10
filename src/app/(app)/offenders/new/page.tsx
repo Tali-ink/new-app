@@ -1,10 +1,11 @@
 'use client';
 
 import Link from "next/link";
+import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
-import { ArrowLeft, Upload } from "lucide-react";
+import { ArrowLeft, Upload, CheckCircle } from "lucide-react";
 import { format } from "date-fns";
 
 import { cn } from "@/lib/utils";
@@ -17,6 +18,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 import { Checkbox } from "@/components/ui/checkbox";
+import { addOffender } from "@/lib/data";
+import { Offender } from "@/types";
 
 const offenderFormSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
@@ -45,6 +48,8 @@ const offenderFormSchema = z.object({
 type OffenderFormValues = z.infer<typeof offenderFormSchema>;
 
 export default function NewOffenderPage() {
+  const [submittedOffenderId, setSubmittedOffenderId] = useState<string | null>(null);
+
   const form = useForm<OffenderFormValues>({
     resolver: zodResolver(offenderFormSchema),
     defaultValues: {
@@ -71,8 +76,41 @@ export default function NewOffenderPage() {
   const nationalIdUnknown = form.watch("nationalIdUnknown");
 
   function onSubmit(data: OffenderFormValues) {
-    console.log(data);
-    // In a real app, this would submit to the backend.
+    const newOffender: Omit<Offender, 'id' | 'faceImageUrl' | 'lastEditedBy' | 'lastEditedAt' | 'offenderHistory' | 'caseDetails' | 'filingDate'> & { filingDate: Date } = {
+        ...data,
+    };
+
+    const addedOffender = addOffender({
+        ...newOffender,
+        filingDate: format(newOffender.filingDate, 'yyyy-MM-dd'),
+    });
+    setSubmittedOffenderId(addedOffender.id);
+  }
+  
+  const handleReset = () => {
+    form.reset();
+    setSubmittedOffenderId(null);
+  };
+
+
+  if (submittedOffenderId) {
+    return (
+        <div className="flex flex-col items-center justify-center text-center gap-6 p-4 md:p-8">
+            <Card className="w-full max-w-md">
+                 <CardContent className="p-6">
+                    <CheckCircle className="h-16 w-16 text-green-500 mx-auto mb-4" />
+                    <h2 className="text-2xl font-bold mb-2">Offender Registered</h2>
+                    <p className="text-muted-foreground mb-6">The offender has been successfully added to the registry.</p>
+                    <div className="flex justify-center gap-4">
+                        <Button asChild>
+                            <Link href={`/offenders/${submittedOffenderId}`}>View Details</Link>
+                        </Button>
+                        <Button variant="outline" onClick={handleReset}>Register Another</Button>
+                    </div>
+                </CardContent>
+            </Card>
+        </div>
+    );
   }
 
   return (
@@ -333,6 +371,12 @@ export default function NewOffenderPage() {
                 </CardContent>
             </Card>
           </div>
+        </div>
+        <div className="flex items-center justify-end gap-2 md:hidden">
+            <Button variant="outline" size="sm" type="button" onClick={() => form.reset()}>
+                Cancel
+            </Button>
+            <Button size="sm" type="submit">Save Offender</Button>
         </div>
       </form>
     </Form>
