@@ -50,11 +50,16 @@ export default function NewOffenderPage() {
     defaultValues: {
       name: "",
       nationalId: "",
+      nationalIdUnknown: false,
+      age: undefined,
+      gender: undefined,
       address: "",
       station: "",
+      crimeType: undefined,
       crimeDescription: "",
+      status: undefined,
       caseNumber: "",
-      nationalIdUnknown: false,
+      filingDate: undefined,
       complainantName: "",
       complainantContact: "",
       nextOfKinName: "",
@@ -142,7 +147,7 @@ export default function NewOffenderPage() {
                  <FormField control={form.control} name="age" render={({ field }) => (
                   <FormItem>
                     <FormLabel>Age</FormLabel>
-                    <FormControl><Input type="number" placeholder="Enter age" {...field} onChange={e => field.onChange(e.target.valueAsNumber)} /></FormControl>
+                    <FormControl><Input type="number" placeholder="Enter age" {...field} onChange={e => field.onChange(e.target.value === '' ? undefined : e.target.valueAsNumber)} /></FormControl>
                     <FormMessage />
                   </FormItem>
                 )} />
