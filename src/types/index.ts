@@ -17,3 +17,27 @@ export type Offender = {
   offenderHistory: string;
   caseDetails: string;
 };
+
+export type DashboardData = {
+    stats: {
+        totalOffenders: number;
+        detained: number;
+        released: number;
+        onBail: number;
+        transferred: number;
+    };
+    registrationsByTime: {
+        name: string;
+        total: number;
+    }[];
+    crimeTypeDistribution: {
+        name: string;
+        value: number;
+        fill: string;
+    }[];
+    statusDistribution: {
+        name: string;
+        value: number;
+        fill: string;
+    }[];
+}
