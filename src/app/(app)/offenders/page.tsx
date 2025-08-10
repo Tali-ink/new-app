@@ -30,13 +30,18 @@ export default function OffendersPage() {
           Search, view, and manage offender records.
         </CardDescription>
         <div className="flex items-center justify-between gap-4 pt-4">
-          <div className="relative flex-1">
-            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-            <Input
-              type="search"
-              placeholder="Search by name, ID, or case number..."
-              className="w-full rounded-lg bg-background pl-8 md:w-[300px]"
-            />
+          <div className="flex flex-1 items-center gap-2">
+            <div className="relative flex-1 md:grow-0">
+              <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+              <Input
+                type="search"
+                placeholder="Search by name, ID, or case number..."
+                className="w-full rounded-lg bg-background pl-8 md:w-[300px]"
+              />
+            </div>
+            <Button type="submit" size="sm" className="h-9 gap-1">
+              <span className="sm:not-sr-only">Search</span>
+            </Button>
           </div>
           <Button asChild>
             <Link href="/offenders/new">
