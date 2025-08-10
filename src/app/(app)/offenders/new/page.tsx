@@ -4,7 +4,7 @@ import Link from "next/link";
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
-import { ArrowLeft, CalendarIcon, Upload } from "lucide-react";
+import { ArrowLeft, Upload } from "lucide-react";
 import { format } from "date-fns";
 
 import { cn } from "@/lib/utils";
@@ -22,7 +22,7 @@ const offenderFormSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
   nationalIdUnknown: z.boolean().default(false).optional(),
   nationalId: z.string().optional(),
-  dob: z.date({ required_error: "Date of birth is required."}),
+  age: z.coerce.number().min(1, "Age is required.").max(120, "Age seems unlikely."),
   gender: z.enum(["Male", "Female", "Other"]),
   address: z.string().min(10, "Address is required."),
   station: z.string().min(3, "Station is required."),
@@ -139,22 +139,10 @@ export default function NewOffenderPage() {
                       )}
                     />
                 </div>
-                 <FormField control={form.control} name="dob" render={({ field }) => (
-                  <FormItem className="flex flex-col">
-                    <FormLabel>Date of Birth</FormLabel>
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <FormControl>
-                          <Button variant={"outline"} className={cn("pl-3 text-left font-normal", !field.value && "text-muted-foreground")}>
-                            {field.value ? (format(field.value, "PPP")) : (<span>Pick a date</span>)}
-                            <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                          </Button>
-                        </FormControl>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-auto p-0" align="start">
-                        <Calendar mode="single" selected={field.value} onSelect={field.onChange} disabled={(date) => date > new Date() || date < new Date("1900-01-01")} initialFocus />
-                      </PopoverContent>
-                    </Popover>
+                 <FormField control={form.control} name="age" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Age</FormLabel>
+                    <FormControl><Input type="number" placeholder="Enter age" {...field} onChange={e => field.onChange(e.target.valueAsNumber)} /></FormControl>
                     <FormMessage />
                   </FormItem>
                 )} />
@@ -228,7 +216,7 @@ export default function NewOffenderPage() {
                         <FormControl>
                           <Button variant={"outline"} className={cn("pl-3 text-left font-normal", !field.value && "text-muted-foreground")}>
                             {field.value ? (format(field.value, "PPP")) : (<span>Pick a date</span>)}
-                            <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="ml-auto h-4 w-4 opacity-50"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line></svg>
                           </Button>
                         </FormControl>
                       </PopoverTrigger>
@@ -296,7 +284,7 @@ export default function NewOffenderPage() {
           <div className="grid auto-rows-max items-start gap-4 lg:gap-8">
             <Card>
                 <CardHeader>
-                    <CardTitle>Status & Station</CardTitle>
+                    <CardTitle>Status &amp; Station</CardTitle>
                 </CardHeader>
                 <CardContent className="grid gap-6">
                     <FormField control={form.control} name="status" render={({ field }) => (

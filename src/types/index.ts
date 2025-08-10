@@ -5,7 +5,7 @@ export type Offender = {
   address: string;
   station: string;
   gender: 'Male' | 'Female' | 'Other';
-  dob: string; // Using string for simplicity in mock data
+  age: number;
   crimeType: 'Civil' | 'Criminal';
   crimeDescription: string;
   status: 'Detained' | 'Released' | 'Transferred' | 'On Bail';

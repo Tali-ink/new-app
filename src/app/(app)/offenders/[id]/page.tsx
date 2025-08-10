@@ -87,8 +87,8 @@ export default function OffenderDetailPage({ params }: { params: { id: string } 
                       {offender.nationalId}
                     </div>
                     <div>
-                      <span className="font-medium text-muted-foreground">DOB: </span>
-                      {offender.dob} ({new Date().getFullYear() - new Date(offender.dob).getFullYear()} years)
+                      <span className="font-medium text-muted-foreground">Age: </span>
+                      {offender.age}
                     </div>
                     <div>
                       <span className="font-medium text-muted-foreground">Gender: </span>
