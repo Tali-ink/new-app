@@ -252,7 +252,7 @@ export default function NewOffenderPage() {
             </Card>
             <Card>
                 <CardHeader>
-                    <CardTitle>Next of Kin</CardTitle>
+                    <CardTitle>Offender's Next of Kin</CardTitle>
                 </CardHeader>
                 <CardContent className="grid gap-6 md:grid-cols-2">
                     <FormField control={form.control} name="nextOfKinName" render={({ field }) => (
