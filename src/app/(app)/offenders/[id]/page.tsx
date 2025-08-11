@@ -40,7 +40,7 @@ export default async function OffenderDetailPage({ params }: { params: { id: str
 
   return (
     <div className="grid gap-6">
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center gap-4">
         <Button variant="outline" size="icon" className="h-7 w-7" asChild>
           <Link href="/offenders">
             <ArrowLeft className="h-4 w-4" />
@@ -50,17 +50,17 @@ export default async function OffenderDetailPage({ params }: { params: { id: str
         <h1 className="flex-1 shrink-0 whitespace-nowrap text-xl font-semibold tracking-tight sm:grow-0">
           {offender.name}
         </h1>
-        <Badge variant={getStatusVariant(offender.status)} className="ml-auto sm:ml-0">
+        <Badge variant={getStatusVariant(offender.status)} className="order-last w-full sm:order-none sm:w-auto sm:ml-auto">
           {offender.status}
         </Badge>
-        <div className="hidden items-center gap-2 md:ml-auto md:flex">
-          <Button variant="outline" size="sm">
+        <div className="flex w-full items-center gap-2 sm:w-auto md:ml-auto">
+          <Button variant="outline" size="sm" className="w-full sm:w-auto">
             <Edit className="h-4 w-4 mr-2" />
             Edit
           </Button>
         </div>
       </div>
-      <div className="grid gap-6 md:grid-cols-[1fr_300px]">
+      <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
         <div className="grid auto-rows-max gap-6">
           <Card>
             <CardHeader>
@@ -71,7 +71,7 @@ export default async function OffenderDetailPage({ params }: { params: { id: str
             </CardHeader>
             <CardContent>
               <div className="grid gap-6">
-                <div className="flex items-start gap-4">
+                <div className="flex flex-col items-start gap-4 sm:flex-row">
                   <Image
                     alt="Offender photo"
                     className="aspect-square rounded-lg object-cover"
@@ -101,7 +101,7 @@ export default async function OffenderDetailPage({ params }: { params: { id: str
                   </div>
                 </div>
                 <Separator />
-                <div className="grid grid-cols-2 gap-4 text-sm">
+                <div className="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
                   <div className="grid gap-2">
                     <div className="font-semibold">Case Information</div>
                     <div>

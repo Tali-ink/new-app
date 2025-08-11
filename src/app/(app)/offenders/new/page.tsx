@@ -132,14 +132,14 @@ export default function NewOffenderPage() {
             <Button size="sm" type="submit">Save Offender</Button>
             </div>
         </div>
-        <div className="grid gap-4 md:grid-cols-[1fr_250px] lg:grid-cols-3 lg:gap-8">
+        <div className="grid gap-4 lg:grid-cols-3 lg:gap-8">
           <div className="grid auto-rows-max items-start gap-4 lg:col-span-2 lg:gap-8">
             <Card>
               <CardHeader>
                 <CardTitle>Personal Information</CardTitle>
                 <CardDescription>Enter the offender's personal details.</CardDescription>
               </CardHeader>
-              <CardContent className="grid gap-6 md:grid-cols-2">
+              <CardContent className="grid gap-6 sm:grid-cols-2">
                 <FormField control={form.control} name="name" render={({ field }) => (
                   <FormItem>
                     <FormLabel>Full Name</FormLabel>
@@ -203,7 +203,7 @@ export default function NewOffenderPage() {
                     </FormItem>
                   )}
                 />
-                <div className="md:col-span-2">
+                <div className="sm:col-span-2">
                     <FormField control={form.control} name="address" render={({ field }) => (
                     <FormItem>
                         <FormLabel>Residential Address</FormLabel>
@@ -220,7 +220,7 @@ export default function NewOffenderPage() {
                 <CardTitle>Case Details</CardTitle>
                 <CardDescription>Enter information about the crime and case.</CardDescription>
               </CardHeader>
-              <CardContent className="grid gap-6 md:grid-cols-2">
+              <CardContent className="grid gap-6 sm:grid-cols-2">
                 <FormField control={form.control} name="crimeType" render={({ field }) => (
                   <FormItem>
                     <FormLabel>Type of Crime</FormLabel>
@@ -241,7 +241,7 @@ export default function NewOffenderPage() {
                     <FormMessage />
                   </FormItem>
                 )} />
-                <div className="md:col-span-2">
+                <div className="sm:col-span-2">
                     <FormField control={form.control} name="crimeDescription" render={({ field }) => (
                     <FormItem>
                         <FormLabel>Crime Description</FormLabel>
@@ -275,7 +275,7 @@ export default function NewOffenderPage() {
                 <CardHeader>
                     <CardTitle>Complainant Details</CardTitle>
                 </CardHeader>
-                <CardContent className="grid gap-6 md:grid-cols-2">
+                <CardContent className="grid gap-6 sm:grid-cols-2">
                     <FormField control={form.control} name="complainantName" render={({ field }) => (
                         <FormItem>
                             <FormLabel>Complainant Full Name</FormLabel>
@@ -296,7 +296,7 @@ export default function NewOffenderPage() {
                 <CardHeader>
                     <CardTitle>Offender's Next of Kin</CardTitle>
                 </CardHeader>
-                <CardContent className="grid gap-6 md:grid-cols-2">
+                <CardContent className="grid gap-6 sm:grid-cols-2">
                     <FormField control={form.control} name="nextOfKinName" render={({ field }) => (
                         <FormItem>
                             <FormLabel>Full Name</FormLabel>
@@ -311,7 +311,7 @@ export default function NewOffenderPage() {
                             <FormMessage />
                         </FormItem>
                     )} />
-                    <div className="md:col-span-2">
+                    <div className="sm:col-span-2">
                     <FormField control={form.control} name="nextOfKinContact" render={({ field }) => (
                         <FormItem>
                             <FormLabel>Contact Information</FormLabel>
@@ -371,7 +371,7 @@ export default function NewOffenderPage() {
             </Card>
           </div>
         </div>
-        <div className="flex items-center justify-end gap-2 md:hidden">
+        <div className="flex items-center justify-center gap-2 md:hidden">
             <Button variant="outline" size="sm" type="button" onClick={() => form.reset()}>
                 Cancel
             </Button>

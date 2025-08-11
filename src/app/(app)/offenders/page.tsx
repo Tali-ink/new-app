@@ -30,21 +30,21 @@ export default async function OffendersPage() {
         <CardDescription>
           Search, view, and manage offender records.
         </CardDescription>
-        <div className="flex items-center justify-between gap-4 pt-4">
-          <div className="flex flex-1 items-center gap-2">
+        <div className="flex flex-col items-start gap-4 pt-4 md:flex-row md:items-center md:justify-between">
+          <div className="flex w-full flex-col items-stretch gap-2 md:w-auto md:flex-row md:items-center">
             <div className="relative flex-1 md:grow-0">
               <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
               <Input
                 type="search"
                 placeholder="Search by name, ID, or case number..."
-                className="w-full rounded-lg bg-background pl-8 md:w-[300px]"
+                className="w-full rounded-lg bg-background pl-8"
               />
             </div>
             <Button type="submit" size="sm" className="h-9 gap-1">
-              <span className="sm:not-sr-only">Search</span>
+              <span>Search</span>
             </Button>
           </div>
-          <Button asChild>
+          <Button asChild className="w-full md:w-auto">
             <Link href="/offenders/new">
               <PlusCircle className="mr-2 h-4 w-4" />
               Register Offender
@@ -57,10 +57,10 @@ export default async function OffendersPage() {
           <TableHeader>
             <TableRow>
               <TableHead>Name</TableHead>
-              <TableHead>National ID</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Crime Type</TableHead>
-              <TableHead>Station</TableHead>
+              <TableHead className="hidden sm:table-cell">National ID</TableHead>
+              <TableHead className="hidden sm:table-cell">Status</TableHead>
+              <TableHead className="hidden md:table-cell">Crime Type</TableHead>
+              <TableHead className="hidden md:table-cell">Station</TableHead>
               <TableHead>
                 <span className="sr-only">Actions</span>
               </TableHead>
@@ -70,14 +70,14 @@ export default async function OffendersPage() {
             {offenders.map((offender) => (
               <TableRow key={offender.id}>
                 <TableCell className="font-medium">{offender.name}</TableCell>
-                <TableCell>{offender.nationalId}</TableCell>
-                <TableCell>
+                <TableCell className="hidden sm:table-cell">{offender.nationalId}</TableCell>
+                <TableCell className="hidden sm:table-cell">
                   <Badge variant={offender.status === 'Detained' ? 'destructive' : 'secondary'}>
                     {offender.status}
                   </Badge>
                 </TableCell>
-                <TableCell>{offender.crimeType}</TableCell>
-                <TableCell>{offender.station}</TableCell>
+                <TableCell className="hidden md:table-cell">{offender.crimeType}</TableCell>
+                <TableCell className="hidden md:table-cell">{offender.station}</TableCell>
                 <TableCell>
                     <Button asChild variant="outline" size="sm">
                         <Link href={`/offenders/${offender.id}`}>View Details</Link>
