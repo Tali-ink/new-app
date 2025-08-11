@@ -56,7 +56,7 @@ export default function NewOffenderPage() {
       name: "",
       nationalId: "",
       nationalIdUnknown: false,
-      age: 0,
+      age: undefined,
       gender: undefined,
       address: "",
       station: "",
@@ -184,7 +184,7 @@ export default function NewOffenderPage() {
                  <FormField control={form.control} name="age" render={({ field }) => (
                   <FormItem>
                     <FormLabel>Age</FormLabel>
-                    <FormControl><Input type="number" placeholder="Enter age" {...field} onChange={e => field.onChange(e.target.value === '' ? 0 : e.target.valueAsNumber)} /></FormControl>
+                    <FormControl><Input type="number" placeholder="Enter age" {...field} value={field.value || ''} onChange={e => field.onChange(e.target.value === '' ? undefined : e.target.valueAsNumber)} /></FormControl>
                     <FormMessage />
                   </FormItem>
                 )} />
