@@ -112,6 +112,10 @@ export default async function OffenderDetailPage({ params }: { params: { id: str
                       <span className="font-medium text-muted-foreground">Filing Date: </span>
                       {offender.filingDate}
                     </div>
+                    <div>
+                      <span className="font-medium text-muted-foreground">Arresting Officer: </span>
+                      {offender.arrestingOfficer}
+                    </div>
                   </div>
                    <div className="grid gap-2">
                     <div className="font-semibold">Crime Details</div>

@@ -40,6 +40,7 @@ const offenderFormSchema = z.object({
   nextOfKinName: z.string().min(2, "Next of kin name is required."),
   nextOfKinRelationship: z.string().min(2, "Relationship is required."),
   nextOfKinContact: z.string().min(5, "Next of kin contact is required."),
+  arrestingOfficer: z.string().min(2, "Arresting officer's name is required."),
   faceImage: z.string().optional(),
 }).refine((data) => data.nationalIdUnknown || (!!data.nationalId && data.nationalId.length >= 5), {
     message: "National ID must be at least 5 characters.",
@@ -71,6 +72,7 @@ export default function NewOffenderPage() {
       nextOfKinName: "",
       nextOfKinRelationship: "",
       nextOfKinContact: "",
+      arrestingOfficer: "",
       faceImage: "",
     }
   });
@@ -268,6 +270,13 @@ export default function NewOffenderPage() {
                         <Calendar mode="single" selected={field.value} onSelect={field.onChange} disabled={(date) => date > new Date()} initialFocus />
                       </PopoverContent>
                     </Popover>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+                 <FormField control={form.control} name="arrestingOfficer" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Arresting Officer</FormLabel>
+                    <FormControl><Input placeholder="Officer Name" {...field} /></FormControl>
                     <FormMessage />
                   </FormItem>
                 )} />

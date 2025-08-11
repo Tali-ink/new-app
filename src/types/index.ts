@@ -16,6 +16,7 @@ export type Offender = {
   lastEditedAt: string; // Using string for simplicity in mock data
   offenderHistory: string;
   caseDetails: string;
+  arrestingOfficer: string;
   faceImage?: string; // Data URI for the uploaded image
 };
 
