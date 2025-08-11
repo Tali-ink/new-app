@@ -39,13 +39,15 @@ export const addOffender = async (data: Omit<Offender, 'id' | 'faceImageUrl' | '
     ...data,
     filingDate: Timestamp.fromDate(data.filingDate),
     nationalId: data.nationalId || 'Unknown',
-    faceImageUrl: 'https://placehold.co/100x100.png',
+    faceImageUrl: data.faceImage || 'https://placehold.co/100x100.png',
     lastEditedBy: 'System',
     lastEditedAt: Timestamp.now(),
     offenderHistory: 'No prior history recorded.',
     caseDetails: 'Case details pending.',
   };
   
+  delete (newOffenderData as any).faceImage;
+
   const docRef = await addDoc(collection(db, "offenders"), newOffenderData);
   
   return {

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
-import { ArrowLeft, Upload, CheckCircle } from "lucide-react";
+import { ArrowLeft, CheckCircle } from "lucide-react";
 import { format } from "date-fns";
 
 import { cn } from "@/lib/utils";
@@ -20,6 +20,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { Checkbox } from "@/components/ui/checkbox";
 import { addOffender } from "@/lib/data";
 import { Offender } from "@/types";
+import FaceCapture from "@/components/face-capture";
 
 const offenderFormSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
@@ -39,6 +40,7 @@ const offenderFormSchema = z.object({
   nextOfKinName: z.string().min(2, "Next of kin name is required."),
   nextOfKinRelationship: z.string().min(2, "Relationship is required."),
   nextOfKinContact: z.string().min(5, "Next of kin contact is required."),
+  faceImage: z.string().optional(),
 }).refine((data) => data.nationalIdUnknown || (!!data.nationalId && data.nationalId.length >= 5), {
     message: "National ID must be at least 5 characters.",
     path: ["nationalId"],
@@ -56,7 +58,6 @@ export default function NewOffenderPage() {
       name: "",
       nationalId: "",
       nationalIdUnknown: false,
-      age: undefined,
       gender: undefined,
       address: "",
       station: "",
@@ -70,6 +71,7 @@ export default function NewOffenderPage() {
       nextOfKinName: "",
       nextOfKinRelationship: "",
       nextOfKinContact: "",
+      faceImage: "",
     }
   });
 
@@ -353,22 +355,18 @@ export default function NewOffenderPage() {
                     )} />
                 </CardContent>
             </Card>
-            <Card>
-                <CardHeader>
-                    <CardTitle>Media</CardTitle>
-                    <CardDescription>Upload face capture and other documents.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <div className="grid gap-2">
-                        <div className="grid h-32 w-full cursor-pointer items-center justify-center rounded-md border-2 border-dashed">
-                          <div className="text-center">
-                            <Upload className="mx-auto h-8 w-8 text-muted-foreground" />
-                            <p className="text-sm text-muted-foreground">Drop face image here or click to upload</p>
-                          </div>
-                        </div>
-                    </div>
-                </CardContent>
-            </Card>
+            <FormField
+              control={form.control}
+              name="faceImage"
+              render={({ field }) => (
+                <FormItem>
+                  <FaceCapture
+                    onImageCapture={(dataUri) => field.onChange(dataUri)}
+                  />
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
           </div>
         </div>
         <div className="flex items-center justify-center gap-2 md:hidden">
